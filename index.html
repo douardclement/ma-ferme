@@ -125,6 +125,20 @@ footer button[aria-pressed=true]{background:var(--sun)}
  tr>:first-child{min-width:128px;width:128px;padding:0 6px;font-size:13px;line-height:1.15}
 }
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.fall{display:none}}
+#bisou{width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;margin:0;padding:0;border:0;color:var(--ink);background:#7cc441;overflow:auto}
+html:has(#bisou[open]){overflow:hidden}
+.bz{min-height:100%;position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom))}
+.bz>*{position:relative}.bz .bg{position:absolute;inset:0;width:100%;height:100%}
+#bt{font-size:clamp(24px,7.200vw,46px);color:#fff;text-align:center;background:linear-gradient(#c98645,#a9652e);border:4px solid var(--edge);border-radius:18px;padding:9px 26px 7px;text-shadow:0 2px var(--edge)}
+#bb{background:none;box-shadow:none;border-radius:30px;padding:0;flex:1 1 200px;min-height:200px;width:min(100%,560px);display:grid;place-items:center}#bb:hover{filter:none}
+#bb svg{width:100%;height:100%;max-height:64vh;overflow:visible;position:absolute;inset:0;margin:auto}
+.mot2{background:var(--pap);border:5px solid var(--wood);border-radius:22px;padding:16px 20px 20px;width:min(100%,520px);text-align:center}
+#bp{font:800 clamp(19px,5.400vw,25px)/1.25 "Baloo 2","Trebuchet MS",sans-serif}.sig{color:var(--red);font:800 23px/1.2 "Baloo 2","Trebuchet MS",sans-serif;margin:6px 0 14px}.sig::before{content:"De "}
+#bok{width:100%;min-height:56px;font-size:20px}
+.env{transform-box:view-box;transform-origin:4px -57px;transform:translate(var(--x),var(--y)) scale(calc(var(--k)*.8));animation:env 3.400s cubic-bezier(.2,.7,.4,1) both infinite}
+@keyframes env{0%{transform:translate(0,0) scale(.15);opacity:0}12%{opacity:1}75%{opacity:1}to{transform:translate(var(--x),var(--y)) scale(var(--k));opacity:0}}
+#rien{margin-top:10px;width:100%}#rien[aria-pressed=true]{background:var(--leaf);color:#fff;box-shadow:0 0 0 3px #23591a}
+.menu em{position:absolute;right:6px;top:6px;background:#fff6dc;border:2px solid var(--wood);border-radius:9px;padding:1px 6px;font:800 14px/1.2 "Baloo 2",sans-serif}
 html{-webkit-text-size-adjust:100%}button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 body{min-height:100vh;min-height:100dvh;padding-bottom:env(safe-area-inset-bottom)}
 header{padding-top:calc(10px + env(safe-area-inset-top))}
@@ -163,7 +177,13 @@ header{padding-top:calc(10px + env(safe-area-inset-top))}
  </div>
 </div></section>
 </main>
-<footer id="essai" hidden><div class="wrap"><section id="sim"><h2>Mode essai</h2><p>Exemple inventé, séparé du vrai agenda. Choisissez un oubli, puis notez une humeur pour voir la ferme se réveiller.</p><div class="r"><button data-h="">Aujourd'hui</button><button data-h="2">1 jour oublié</button><button data-h="3">3 jours</button><button data-h="4">1 semaine</button><button id="demo">Remettre l'exemple</button></div></section></div></footer>
+<dialog id="bisou" aria-labelledby="bt"><div class="bz">
+ <svg class="bg" viewBox="0 0 900 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 0h900v900H0z" fill="#ffd3c2"/><circle cx="450" cy="470" r="250" fill="#ffe3b0"/><circle cx="450" cy="470" r="180" fill="#ffefc4"/><path d="M0 560Q180 470 400 540T900 510V900H0z" fill="#b9dd7e"/><path d="M0 640Q240 570 480 620T900 600V900H0z" fill="#8fd04c"/><path d="M0 760Q300 690 900 740V900H0z" fill="#7cc441"/><g fill="#fff" opacity=".8"><ellipse cx="180" cy="250" rx="70" ry="20"/><circle cx="160" cy="236" r="26"/><circle cx="196" cy="230" r="32"/><ellipse cx="740" cy="190" rx="60" ry="17"/><circle cx="724" cy="178" r="22"/><circle cx="754" cy="172" r="27"/></g></svg>
+ <h2 id="bt">Mission accomplie !</h2>
+ <button id="bb" aria-label="Encore un bisou"><svg viewBox="-48 -99 96 108" aria-hidden="true"><g id="bc"></g><g id="bh"></g></svg></button>
+ <div class="mot2"><p id="bp"></p><p class="sig">Clément</p><button class="go" id="bok" autofocus>Retour à la ferme</button></div>
+</div></dialog>
+<footer id="essai" hidden><div class="wrap"><section id="sim"><h2>Mode essai</h2><p>Exemple inventé, séparé du vrai agenda. Choisissez un oubli, puis notez une humeur pour voir la ferme se réveiller.</p><div class="r"><button data-h="">Aujourd'hui</button><button data-h="2">1 jour oublié</button><button data-h="3">3 jours</button><button data-h="4">1 semaine</button><button id="voir">Voir la page du bisou</button><button id="demo">Remettre l'exemple</button></div></section></div></footer>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
@@ -179,7 +199,7 @@ const S=[
  {id:'cyc',n:'Cycle',c:'#f8c6e2',v:[['men','Menstruations','y'],['lib','Libido','s',5]]},
  {id:'tra',n:'Traitement',c:'#d3dde0',v:[['fon','Médicament de fond','y'],['bes','Médicament si besoin, nombre de prises','n',0,[0,1,2,3,4],1,99,'']]},
  {id:'eve',n:'Évènement',c:'#f2dcc0',v:[]}];
-const QUI={som:['Moka le chat','Comment as-tu dormi ?'],ela:["Gaspard l'âne","Tu avais de l'élan ?"],emo:['Plume le canard',"Qu'est-ce que tu as ressenti ?"],act:['Marguerite la vache','Tu as été active ?'],con:['Truffe le cochon',"Qu'as-tu consommé ?"],cyc:['Clement','Où en est ton cycle ?'],tra:['Flocon le mouton','Et ton traitement ?'],eve:['Cocotte la poule',"Il s'est passé quelque chose ?"]};
+const QUI={som:['Moka le chat','Comment as-tu dormi ?'],ela:["Gaspard l'âne","Tu avais de l'élan ?"],emo:['Plume le canard',"Qu'est-ce que tu as ressenti ?"],act:['Marguerite la vache','Tu as été active ?'],con:['Truffe le cochon',"Qu'as-tu consommé ?"],cyc:['Clément','Où en est ton cycle ?'],tra:['Flocon le mouton','Et ton traitement ?'],eve:['Cocotte la poule',"Il s'est passé quelque chose ?"]};
 const AV={som:'-44 -62 92 76',ela:'-6 -118 82 82',emo:'-34 -60 86 80',act:'0 -106 84 84',tra:'-14 -76 72 72',con:'-10 -76 72 72',eve:'-30 -62 72 72',cyc:'-29 -101 56 57'};
 const MOTS={'-4':'Pire jour de ma vie','-3':'Très bas','-2':'Bas','-1':'Un peu bas','0':'Ni haut ni bas','1':'Un peu haut','2':'Haut','3':'Très haut','4':'Meilleur jour de ma vie'},LV=[-4,-3,-2,-1,0,1,2,3,4];
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
@@ -221,22 +241,35 @@ const PAL=[['#7fd3f5','#c9f0fb','#a5dc6a','#7cc441','#8fd64a','#6fb93a'],['#8fd6
 const eye=(x,y,z,c='#3a2212')=>z?`<path d="M${x-4} ${y}q4 4 8 0" stroke="${c}" stroke-width="2.600" fill="none" stroke-linecap="round"/>`:`<g class="eyes"><circle cx="${x}" cy="${y}" r="3.200" fill="${c}"/><circle cx="${x-1}" cy="${y-1.200}" r="1.100" fill="#fff"/></g>`;
 const legs=(c,h,xs=[-24,-12,14,26])=>xs.map((x,i)=>`<path d="M${x} ${-h-6}V-3" stroke="${c[i%2]}" stroke-width="9" stroke-linecap="round"/>`).join('');
 const sd=w=>`<ellipse cx="6" cy="1" rx="${w}" ry="8" fill="#2f5a1644"/>`;
-// Avatar de Clement : cheveux noirs en coupe mulet, t-shirt noir, jean bleu, sourire en coin, rose entre les lèvres
-const CLEM=z=>`<ellipse cx="4" cy="1" rx="24" ry="6" fill="#2f5a1655"/>
+// Rose : fleur centrée en (0,0), tige vers le bas de longueur t, feuilles à la hauteur f
+const ROSE=(t,f)=>`<path d="M0 14C1.500 ${t*.4} -1.500 ${t*.7} 0 ${t}" stroke="#26742a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-.8 18C.6 ${t*.4} -2.200 ${t*.7} -.8 ${t-2}" stroke="#63b94e" stroke-width="1.100" fill="none" stroke-linecap="round"/><path d="M1.500 ${f-7}l5-2.500-4 6zM-1.500 ${f+9}l-5-2-.2.4 4.600 5z" fill="#1f6323"/>
+<g transform="translate(0 ${f})"><path d="M0 2L6-7L9-6L14-12L17-10.500L23-14L25-12L33-12L29-7L29-4L23-2L21 1L14 1L11 4z" fill="#3b9a37" stroke="#26742a" stroke-width="1" stroke-linejoin="round"/><path d="M1 2Q15-4 31-11.500M9-1.500L11-7M16-4.800L18.500-9.500M12-3L18-.8M19-6L25-4.500" stroke="#1f6323" stroke-width=".9" fill="none" stroke-linecap="round"/></g>
+<g transform="translate(0 ${f+7}) scale(-.86 .86)"><path d="M0 2L6-7L9-6L14-12L17-10.500L23-14L25-12L33-12L29-7L29-4L23-2L21 1L14 1L11 4z" fill="#4fb043" stroke="#26742a" stroke-width="1" stroke-linejoin="round"/><path d="M1 2Q15-4 31-11.500M9-1.500L11-7M16-4.800L18.500-9.500M12-3L18-.8M19-6L25-4.500" stroke="#2a7a2b" stroke-width=".9" fill="none" stroke-linecap="round"/></g>
+<path d="M-6 13Q-17 15-22 24Q-9 24-1 17zM6 13Q17 15 22 24Q9 24 1 17zM-3 15Q-2 23 1 27Q4 22 4 15z" fill="#3b9a37"/>
+<path d="M-15-12C-29-10-29 9-13 14Q-4 8-15-12z" fill="#a50f22"/><path d="M15-12C29-10 29 9 13 14Q4 8 15-12z" fill="#960c1e"/><path d="M-15-12C-26-10-27 3-20 9" stroke="#e24a5b" stroke-width="1.300" fill="none" stroke-linecap="round"/><path d="M15-12C26-10 27 3 20 9" stroke="#cf3447" stroke-width="1.300" fill="none" stroke-linecap="round"/>
+<path d="M-18-9C-18-24 18-24 18-9C20 7 10 18 0 18S-20 7-18-9z" fill="#c4162a"/><path d="M-15-11C-13-22 13-22 15-11C10-3-10-3-15-11z" fill="#7f0817"/>
+<path d="M-13-12C-12-21 5-22 9-16C4-17-3-14-3-6Q-10-7-13-12z" fill="#d42338"/><path d="M13-12C13-19 5-20 0-18C6-17 9-12 5-6Q11-8 13-12z" fill="#b81428"/><path d="M-6-12C-5-17 5-17 6-12C5-8-4-7-6-12z" fill="#e8374b"/><path d="M-3-12C-2-15 3-15 3-12.500C2-10-1-10-1-12Q0-13 1-12.300" stroke="#7f0817" stroke-width="1.200" fill="none" stroke-linecap="round"/>
+<path d="M-18-10C-23 5-12 18 2 18C8 8 2-4-6-7C-10-8.500-14-10-18-10z" fill="#e22c40"/><path d="M18-10C23 4 13 17 1 18C-3 8 5-6 18-10z" fill="#cc1b30"/><path d="M-13 1C-12 9-6 14 0 15M14 0C13 7 9 12 4 14" stroke="#a50f22" stroke-width="1.100" fill="none" stroke-linecap="round" opacity=".7"/>
+<path d="M-18-10C-14-10-9-8.500-5-6.500C1-3 4 4 3 12" stroke="#ff8c97" stroke-width="1.700" fill="none" stroke-linecap="round"/><path d="M18-10C10-7.500 5-2 3 4" stroke="#f4687a" stroke-width="1.700" fill="none" stroke-linecap="round"/><path d="M-13-12C-12-21 5-22 9-16" stroke="#f4687a" stroke-width="1.200" fill="none" stroke-linecap="round"/>
+<ellipse cx="-11" cy="-2" rx="1.700" ry="2.300" fill="#fff" opacity=".75"/><circle cx="10" cy="3" r="1.300" fill="#fff" opacity=".6"/>`;
+// Avatar de Clément : cheveux noirs jusqu'aux oreilles, t-shirt noir, jean bleu, sourire en coin, rose entre les lèvres
+// z : endormi ; b : il envoie un bisou, la rose à la main
+const CLEM=(z,b)=>`<ellipse cx="4" cy="1" rx="24" ry="6" fill="#2f5a1655"/>
 <path d="M-6-32L-7.500-5" stroke="#2f62a3" stroke-width="10"/><path d="M6-32L8-5" stroke="#3d78c0" stroke-width="10"/><path d="M-12.300-6.500h9.800M3.100-6.500h9.800" stroke="#8fb8e6" stroke-width="2.200"/><path d="M9.500-26L11-9" stroke="#8fb8e6" stroke-width=".9" stroke-dasharray="1.700 1.300"/>
 <path d="M-8-1.500h-4M8.500-1.500h4.500" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M-15 1.500h10M5.500 1.500h10.500" stroke="#c9ccd4" stroke-width="1.800" stroke-linecap="round"/>
-<g transform="translate(0 -20)"><path d="M-14-54Q-20-40-18-30Q-20-24-24-21Q-16-18-11-21H11Q16-18 24-21Q20-24 18-30Q20-40 14-54z" fill="#15131b"/><path d="M-17-29Q-18-24-20-22M17-29Q18-24 20-22" stroke="#3c3947" stroke-width="1.500" fill="none" stroke-linecap="round"/>
-<path d="M-14-22L-19-11L-14-5" stroke="#f0bd93" stroke-width="5.500" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M14-22L19-10L18-1" stroke="#f0bd93" stroke-width="5.500" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(0 -20)"><path d="M-14.500-56Q-18-46-15.500-39.500Q-13-37.500-10-40H10Q13-37.500 15.500-39.500Q18-46 14.500-56z" fill="#15131b"/>
+${b?'':'<path d="M-14-22L-19-11L-14-5" stroke="#f0bd93" stroke-width="5.500" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M14-22L19-10L18-1" stroke="#f0bd93" stroke-width="5.500" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'}
+${b?`<path d="M-15-21L-22-9L-27-13" stroke="#f0bd93" stroke-width="5.500" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`:''}
 <path d="M-9-28Q-15-27-18-22L-21-14L-14.500-11.500L-13.500-14L-13.500-7Q0-3 13.500-7L13.500-14L15-11.500L21.500-14L18-22Q15-27 9-28z" fill="#2b2b32"/><path d="M9-28Q15-27 18-22L21.500-14L15-11.500L13.500-14V-7Q10-6 6-5.400Q10-16 9-28z" fill="#1d1d22"/><path d="M-13.500-14L-13-20M13.500-14L13-20" stroke="#121216" stroke-width="1.200"/>
 <path d="M-6-34H6V-28Q0-21.500-6-28z" fill="#e3a67c"/><path d="M-7-28.500Q0-20 7-28.500" stroke="#121216" stroke-width="2" fill="none"/>
-<circle cx="-13.500" cy="-43.500" r="3.200" fill="#f0bd93"/><circle cx="13.500" cy="-43.500" r="3.200" fill="#e3a67c"/>
-<path d="M-13.500-50Q-14.500-37-8.500-32.500Q0-27.500 8.500-32.500Q14.500-37 13.500-50Q12-60 0-60T-13.500-50" fill="#f7cba4"/><circle cx="9.500" cy="-38.500" r="2.800" fill="#f0998a" opacity=".55"/>
-<path d="M-15-46Q-20-58-14-65Q-13-72-4-72Q2-77 8-72Q16-71 16-63Q20-56 15-46L13.200-46.500Q13.600-52 11-55.500Q9-51.500 4.500-51Q6.500-53.500 6-56.500Q2-51-4-50.500Q-2-53-2.500-56Q-7-50.500-12-50Q-13-48.500-13.200-46.500z" fill="#1c1a23"/><path d="M-11-63Q-8-68-2-68M4-70Q10-69 12-64M-8-58Q-5-62 0-63" stroke="#474353" stroke-width="1.700" fill="none" stroke-linecap="round"/>
-<path d="M-9.300-47.300Q-6.500-49.300-3.600-48.400M3.400-49.600Q6.500-52 9.600-49.600" stroke="#1c1a23" stroke-width="1.800" fill="none" stroke-linecap="round"/>${z?'<path d="M-9-43.500q2.800 2.400 5.600 0M3.400-43.500q2.800 2.400 5.600 0" stroke="#2a1a12" stroke-width="1.800" fill="none" stroke-linecap="round"/>':'<g class="eyes"><circle cx="-6.200" cy="-43.500" r="2.200" fill="#2a1a12"/><circle cx="6.200" cy="-43.500" r="2.200" fill="#2a1a12"/><circle cx="-6.900" cy="-44.300" r=".8" fill="#fff"/><circle cx="5.500" cy="-44.300" r=".8" fill="#fff"/></g>'}
+<circle cx="-13.700" cy="-42.500" r="3.300" fill="#f0bd93"/><circle cx="13.700" cy="-42.500" r="3.300" fill="#e3a67c"/>
+<path d="M-13.500-50Q-14.500-37-8.500-32.500Q0-27.500 8.500-32.500Q14.500-37 13.500-50Q12-60 0-60T-13.500-50" fill="#f7cba4"/><circle cx="9.500" cy="-38.500" r="2.800" fill="#f0998a" opacity=".55"/>${b?'<circle cx="-9.500" cy="-38.500" r="2.800" fill="#f0998a" opacity=".55"/>':''}
+<path d="M-15.500-42.500Q-20-56-14.500-64.500Q-13-72-4-72Q2-77 8-72Q16-71 15.500-63.500Q20-56 15.500-42.500L13.800-45L12.800-42.800Q13.800-51 11-55.500Q9-51.500 4.500-51Q6.500-53.500 6-56.500Q2-51-4-50.500Q-2-53-2.500-56Q-7-50.500-12-50Q-13-47-12.800-42.800L-13.800-45z" fill="#1c1a23"/><path d="M-11-63Q-8-68-2-68M4-70Q10-69 12-64M-8-58Q-5-62 0-63M-16-54Q-16.500-50-15.500-47M16-54Q16.500-50 15.500-47" stroke="#474353" stroke-width="1.600" fill="none" stroke-linecap="round"/>
+<path d="M-9.300-47.300Q-6.500-49.300-3.600-48.400M3.400-49.600Q6.500-52 9.600-49.600" stroke="#1c1a23" stroke-width="1.800" fill="none" stroke-linecap="round"/>${z?'<path d="M-9-43.500q2.800 2.400 5.600 0M3.400-43.500q2.800 2.400 5.600 0" stroke="#2a1a12" stroke-width="1.800" fill="none" stroke-linecap="round"/>':(b?'<path d="M-9.200-43q3-3 6 0" stroke="#2a1a12" stroke-width="1.900" fill="none" stroke-linecap="round"/>':'')+`<g class="eyes">${b?'':'<circle cx="-6.200" cy="-43.500" r="2.200" fill="#2a1a12"/><circle cx="-6.900" cy="-44.300" r=".8" fill="#fff"/>'}<circle cx="6.200" cy="-43.500" r="2.200" fill="#2a1a12"/><circle cx="5.500" cy="-44.300" r=".8" fill="#fff"/></g>`}
 <path d="M-.5-41.500q1.800 1.600-.4 2.400" stroke="#d99a70" stroke-width="1.200" fill="none" stroke-linecap="round"/>
-<path d="M-4.500-35Q2.500-33 8-38" stroke="#a03a2c" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M8.300-40.200q1.900 1.600 1 3.700" stroke="#c98560" stroke-width="1.100" fill="none" stroke-linecap="round"/>
-<path d="M-.5-34.700Q-7-34.900-16-31.500" stroke="#2f8a2c" stroke-width="1.900" fill="none" stroke-linecap="round"/><path d="M-7-33.900q-1.500-5 -5.500-4.600q.5 3.900 5.500 4.600" fill="#4db03a"/>
-<g transform="translate(-19.500 -31.500)"><path d="M4 2.500l3.500 2M4-2.500l3-2.500" stroke="#2f8a2c" stroke-width="1.700" stroke-linecap="round"/><circle r="6.200" fill="#c4162a"/><path d="M-6-1Q-5-7 0-6.400Q5.500-6 6-1Q3 3 0 2.500Q-4 3-6-1" fill="#e8283b"/><path d="M-3-1.500Q-2-4.600 .8-4Q3.300-3 2 -.6Q.5 1-1-.4Q-1.300-2 .4-2" stroke="#8e0c1c" stroke-width="1.100" fill="none" stroke-linecap="round"/><path d="M-5.500 1.500Q-1 5.500 5 2.500" stroke="#8e0c1c" stroke-width="1" fill="none" stroke-linecap="round"/></g></g>`;
+${b?'<path d="M-2.200-36Q-.8-38 .6-36.800Q2-38 3.400-36Q2.800-32.800 .6-32.400Q-1.600-32.800-2.200-36z" fill="#d0504d"/><path d="M-1.200-35.300Q.6-34.600 2.400-35.300" stroke="#8f2a28" stroke-width=".9" fill="none" stroke-linecap="round"/><path d="M15-21L25-14L14.500-27" stroke="#f0bd93" stroke-width="5.500" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.500-27L9-31.500M15-29L11.500-33.500" stroke="#f7cba4" stroke-width="3" stroke-linecap="round"/><path d="M18-22L21.500-14L17-10.500L12-15z" fill="#1d1d22"/>'
++`<g transform="translate(-32 -41) rotate(-9) scale(.6)">${ROSE(74,36)}</g><circle cx="-27.500" cy="-13" r="3.900" fill="#f7cba4"/><path d="M-30.500-14.500h4.500M-30.300-12h4" stroke="#e3a67c" stroke-width=".9" stroke-linecap="round"/>`
+:'<path d="M-4.500-35Q2.500-33 8-38" stroke="#a03a2c" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M8.300-40.200q1.900 1.600 1 3.700" stroke="#c98560" stroke-width="1.100" fill="none" stroke-linecap="round"/>'+`<g transform="translate(-18 -32.500) rotate(-97) scale(.36)">${ROSE(47,28)}</g>`}</g>`;
 const AN={
 som:z=>sd(30)+`<path d="M-26-4q-20-4-14-20" stroke="#e8893a" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse cx="-4" cy="-13" rx="25" ry="14" fill="#f5a04c"/><path d="M-14-26l2 9M-5-27l1 9M4-26v8" stroke="#d9752a" stroke-width="3.500" stroke-linecap="round"/><path d="M8-34l3-14 10 8M34-34l-1-14-10 8" fill="#f5a04c"/><circle cx="21" cy="-27" r="15" fill="#f9ad5e"/><ellipse cx="21" cy="-20" rx="8" ry="6" fill="#fff1dc"/><path d="M19-23h4l-2 3z" fill="#e0607a"/>${eye(15,-28,z)}${eye(27,-28,z)}`,
 ela:z=>sd(42)+legs(['#7d8794','#6b7582'],20)+`<ellipse cx="0" cy="-36" rx="34" ry="20" fill="#9ca7b3"/><path d="M-33-40q-10 6-8 20" stroke="#5b6470" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M20-42L30-66L46-60L34-30z" fill="#9ca7b3"/><path d="M18-44L30-76" stroke="#5b6470" stroke-width="7" stroke-linecap="round"/><path d="M30-76q-12-26-4-30q9 6 11 30M42-78q-1-26 8-28q6 9 1 30" fill="#9ca7b3"/><path d="M33-80q-6-14-4-19M46-80q0-12 4-17" stroke="#f1c0bd" stroke-width="3.500" fill="none" stroke-linecap="round"/><ellipse cx="41" cy="-68" rx="17" ry="15" fill="#a9b4bf"/><ellipse cx="52" cy="-59" rx="13" ry="10" fill="#f0e8dc"/><circle cx="57" cy="-61" r="1.800" fill="#5b6470"/>${eye(40,-72,z)}`,
@@ -278,13 +311,13 @@ function sample(){
  const V={5:'Dispute au travail',9:'Resté au lit',14:'Appel de ma sœur',16:'Idées plein la tête',22:'Mauvaise nouvelle',25:'Repas de famille'},o={},t=day0();
  for(let i=1;i<27&&i<t.getDate();i++){const d=new Date(t);d.setDate(d.getDate()-i);const n=d.getDate(),same=d.getMonth()==t.getMonth(),j=same?n-1:(n+12)%31,m=M[j];if(m==null)continue;
   const w=(n*7)%3-1,c=(a)=>Math.max(0,Math.min(10,a));
-  o[key(d)]={x:m,o:E[j],...(n%6==0?{x2:Math.max(-4,Math.min(4,m+(n%4?1:-1)))}:{}),v:{dur:8-m*.5+w*.5,lit:m<0?1.5:.5,cou:m>1?0.5:23,lev:m<-1?9.5:7,sie:m<-1?40:0,rum:c(Math.abs(m)*2+w),ene:c(5+m+w),mot:c(5+m),joi:c(2+m*2),irr:c(1+Math.abs(m)+w),anx:c(2-m*2),tri:c(1-m*2),niv:c(5+m),phy:c(4+m+w),soc:c(5+m-w),alc:n%5==0?2:0,caf:2+(w>0),cig:0,ali:c(5+w),fon:1},...(same&&V[n]?{e:V[n]}:{})}}
+  o[key(d)]={x:m,o:E[j],...(n%6==0?{x2:Math.max(-4,Math.min(4,m+(n%4?1:-1)))}:{}),v:{dur:8-m*.5+w*.5,lit:m<0?1.5:.5,cou:m>1?0.5:23,lev:m<-1?9.5:7,sie:m<-1?40:0,rum:c(Math.abs(m)*2+w),ene:c(5+m+w),mot:c(5+m),joi:c(2+m*2),irr:c(1+Math.abs(m)+w),anx:c(2-m*2),tri:c(1-m*2),niv:c(5+m),phy:c(4+m+w),soc:c(5+m-w),alc:n%5==0?2:0,caf:2+(w>0),cig:0,ali:c(5+w),fon:1,bes:0,men:+(n>2&&n<8),lib:c(5+m),...(same&&V[n]?{}:{rien:1})},...(same&&V[n]?{e:V[n]}:{}),b:1}}
  return o}
 let D;try{D=JSON.parse(localStorage.getItem(K))}catch{}
 if(!D||typeof D!='object')D=ESSAI?sample():{};
 // ---- État
 let cur=day0(),view='ferme',step='hum',bye=false,hist=[],won='',sim=null,seen=null,prev=null;
-const rec=d=>D[key(d)]||{},done=(r,s)=>s.id=='hum'?r.x!=null:s.id=='ctx'?r.o!=null||r.x2!=null:s.id=='eve'?!!r.e:s.v.some(v=>r.v?.[v[0]]!=null);
+const rec=d=>D[key(d)]||{},part=(r,s)=>s.id=='hum'?[+(r.x!=null),1]:s.id=='ctx'?[+(r.o!=null),1]:s.id=='eve'?[+(!!r.e||r.v?.rien!=null),1]:[s.v.filter(v=>r.v?.[v[0]]!=null).length,s.v.length],done=(r,s)=>{const[a,b]=part(r,s);return a==b},plein=r=>S.every(s=>done(r,s));
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch{$('info').textContent="Attention : ce navigateur n'a pas pu enregistrer."}};
 const snap=()=>{hist.push(JSON.stringify(D));if(hist.length>60)hist.shift()};
 const sg=l=>l>0?'+'+l:l<0?'−'+-l:'0',nb=s=>s.replace(/ ([!?:;])/g,'\u00a0$1'),isT=()=>+cur==+day0();
@@ -293,7 +326,7 @@ function gap(){const t=day0();if(noted(t))return -1;if(!total())return 0;let k=0
 const health=()=>{if(sim!=null)return sim;const k=gap();return k<0?0:k==0?1:k==1?2:k<4?3:4};
 function edit(d,f){const h0=health(),n0=total(),k=key(d);if(+d==+day0())sim=null;snap();const r=D[k]||(D[k]={});r.v||(r.v={});f(r);if(r.x==null&&r.x2!=null){r.x=r.x2;delete r.x2}
  for(const a in r.v)if(r.v[a]==null)delete r.v[a];if(r.x==null&&r.o==null&&!r.e&&!Object.keys(r.v).length)delete D[k];
- const n1=total(),w=G.find(g=>n0<g[0]&&n1>=g[0]);if(w&&n1>n0)won=`${n1} jours notés : la ferme gagne ${w[1]} !`;if(w&&n1>n0||h0>0&&health()==0)party();save()}
+ const n1=total(),w=G.find(g=>n0<g[0]&&n1>=g[0]);if(w&&n1>n0)won=`${n1>1?n1+' jours notés':'Premier jour noté'} : la ferme gagne ${w[1]} !`;if(w&&n1>n0||h0>0&&health()==0)party();save()}
 // ---- La carte : une seule question à la fois
 const FC=['#8fb3e8','#a6c5ee','#bdd6ef','#d5e4e6','#f0e6cb','#fbe2a0','#ffd873','#ffc94f','#ffb62e'];
 const MB=['M12 33q8-9 16 0','M12 32.500q8-7 16 0','M13 32q7-4.500 14 0','M14 31.500q6-2.500 12 0','M14 31h12','M14 30q6 3.500 12 0','M13 29.500q7 6 14 0','M12 28.500h16q-2 7.500-8 7.500t-8-7.500z','M10.500 27.500h19q-2 9.500-9.500 9.500t-9.500-9.500z'];
@@ -315,12 +348,12 @@ function card(){
  if(step=='hum')return`${past}<div class="who big">${jul(r.x??(health()<2))}<div><h2 tabindex="-1">${isT()?"Comment j'étais principalement aujourd'hui ?":"Comment j'étais principalement ce jour-là ?"}</h2><p>${isT()?HI[health()]:HI[0]}</p></div></div><div id="qs"><div class="q"><div class="mot" id="mot">${r.x!=null?MOTS[r.x]:''}</div>${faces('x',r.x)}<div class="ends"><span>Pire jour</span><span>Meilleur jour</span></div></div></div>${r.x!=null?'<div class="nav"><button class="lk" data-n="clear">Effacer</button><button class="go" data-n="home">Garder</button></div>':''}`;
  if(step=='home'){const n=S.slice(1).filter(q=>done(r,q)).length,all=n==S.length-1,low=r.x<=-3;
   const t=all?'Tournée terminée. À demain !':bye?'À demain !':low?"C'est noté. Merci d'être passée.":isT()?"C'est noté. La ferme est en pleine forme !":"C'est noté pour ce jour-là.";
-  const p=low?`Journée très dure ? Je peux en parler à mon médecin ou à un proche.${r.x==-4?" En cas d'idées noires, le 3114 répond jour et nuit.":''}`:won||(all||bye?(isT()?'Tout le monde est content. Une note par jour suffit.':''):"L'essentiel est fait. Si je veux, les animaux ont encore des questions.");
-  return`${past}<div class="who">${jul(r.x)}<div><h2 tabindex="-1">${t}</h2><p>${p}</p></div></div><div class="nav" style="margin-top:0">${all||bye?'<button class="go" data-n="mois">Voir mon mois</button>':`<button data-n="bye">C'est tout</button><button class="go" data-n="tour">Continuer</button>`}</div><button data-n="hum">Mon humeur : ${sg(r.x)}, ${MOTS[r.x].toLowerCase()}. Changer</button>
-  <div class="menu">${S.slice(1).map(q=>`<button data-go="${q.id}" class="${done(r,q)?'y':''}">${q.id=='ctx'?`<svg viewBox="-26 -77 52 54" aria-hidden="true">${bust(true)}</svg>`:`<svg viewBox="${AV[q.id]}" aria-hidden="true">${AN[q.id](false)}</svg>`}${q.n}</button>`).join('')}</div>`}
- if(step=='ctx')return`${past}${dots}<div class="who">${jul(r.x??true)}<div><h2 tabindex="-1">Et vu ma journée ?</h2><p>J'ai noté ${sg(r.x??0)}, ${MOTS[r.x??0].toLowerCase()}.</p></div></div><div id="qs"><div class="q"><h3>Ce que la situation appelait</h3><p>L'humeur à laquelle on pouvait s'attendre.</p>${faces('o',r.o)}</div><div class="q"><h3>J'ai aussi été là</h3><p>Seulement si mon humeur a bougé.</p>${faces('x2',r.x2)}</div></div>${nav(0,done(r,s))}`;
+  const p=low?`Journée très dure ? Je peux en parler à mon médecin ou à un proche.${r.x==-4?" En cas d'idées noires, le 3114 répond jour et nuit.":''}`:all||bye||!won?(all||bye?(isT()?'Tout le monde est content. Une note par jour suffit.':''):"L'essentiel est fait. Si je réponds à tout, j'ai droit à un bisou de Clément."):won+(isT()?" Si je réponds à tout, j'ai droit à un bisou de Clément.":'');
+  return`${past}<div class="who">${jul(r.x)}<div><h2 tabindex="-1">${t}</h2><p>${p}</p></div></div><div class="nav" style="margin-top:0">${all||bye?`${all?'<button data-n="bisou">Revoir mon bisou</button>':''}<button class="go" data-n="mois">Voir mon mois</button>`:`<button data-n="bye">C'est tout</button><button class="go" data-n="tour">Continuer</button>`}</div><button data-n="hum">Mon humeur : ${sg(r.x)}, ${MOTS[r.x].toLowerCase()}. Changer</button>
+  <div class="menu">${S.slice(1).map(q=>`<button data-go="${q.id}" class="${done(r,q)?'y':''}">${(([a,b])=>a&&a<b?`<em>${a}/${b}</em>`:'')(part(r,q))}${q.id=='ctx'?`<svg viewBox="-26 -77 52 54" aria-hidden="true">${bust(true)}</svg>`:`<svg viewBox="${AV[q.id]}" aria-hidden="true">${AN[q.id](false)}</svg>`}${q.n}</button>`).join('')}</div>`}
+ if(step=='ctx')return`${past}${dots}<div class="who">${jul(r.x??true)}<div><h2 tabindex="-1">Et vu ma journée ?</h2><p>J'ai noté ${sg(r.x??0)}, ${MOTS[r.x??0].toLowerCase()}.</p></div></div><div id="qs"><div class="q"><h3>Ce que la situation appelait</h3><p>L'humeur à laquelle on pouvait s'attendre.</p>${faces('o',r.o)}</div><div class="q"><h3>J'ai aussi été là</h3><p>Seulement si mon humeur a bougé.</p>${faces('x2',r.x2)}</div></div>${nav(0,part(r,s)[0])}`;
  const[w,q]=QUI[step];
- return`${past}${dots}<div class="who"><svg viewBox="${AV[step]}" aria-hidden="true">${AN[step](false)}</svg><div><p>${w}</p><h2 tabindex="-1">${q}</h2></div></div><div id="qs">${step=='eve'?`<div class="q"><h3><label for="ev">Un mot suffit</label></h3><input id="ev" maxlength="80" autocomplete="off" placeholder="Repas de famille, dispute…" value="${esc(r.e||'')}"></div>`:s.v.map(v=>quest(v,r.v?.[v[0]])).join('')}</div>${nav(0,done(r,s))}`}
+ return`${past}${dots}<div class="who"><svg viewBox="${AV[step]}" aria-hidden="true">${AN[step](false)}</svg><div><p>${w}</p><h2 tabindex="-1">${q}</h2></div></div><div id="qs">${step=='eve'?`<div class="q"><h3><label for="ev">Un mot suffit</label></h3><input id="ev" maxlength="80" autocomplete="off" placeholder="Repas de famille, dispute…" value="${esc(r.e||'')}"><button id="rien" data-n="rien" aria-pressed="${r.v?.rien!=null}">Rien de spécial</button></div>`:s.v.map(v=>quest(v,r.v?.[v[0]])).join('')}</div>${nav(0,part(r,s)[0])}`}
 function render(move){
  const a=document.activeElement?.dataset||{},f=a.k?`[data-k="${a.k}"][data-l="${a.l}"]`:a.m?`[data-m="${a.m}"][data-l="${a.l}"]`:0;
  if(rec(cur).x==null&&step=='home')step='hum';
@@ -329,8 +362,18 @@ function render(move){
  if(view=='mois')return month();
  $('card').innerHTML=nb(card()).replace(/(style|viewBox)="([^"]*)\u00a0/g,'$1="$2 ');world();
  if(move){$('card').querySelector('h2')?.focus({preventScroll:true});if($('play').getBoundingClientRect().top<-20)$('play').scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'start'})}
- else if(f)$('card').querySelector(f)?.focus({preventScroll:true})}
+ else if(f)$('card').querySelector(f)?.focus({preventScroll:true})
+ if(move&&plein(rec(cur))&&!rec(cur).b)bisou()}
 const to=s=>{step=s;if(s!='home')won='';view='ferme';render(1)};
+// ---- La récompense : quand toute la journée est remplie, une fois par jour
+const COEUR='M0 11Q-14 0-10-7Q-4-13 0-5Q4-13 10-7Q14 0 0 11';
+const envol=()=>$('bh').innerHTML=[[0,2.200,33,-20],[.35,1.300,23,-44],[.6,1.600,37,5],[.95,1.100,12,-53],[1.250,1.200,41,-43]].map(([t,k,dx,dy])=>`<g class="env" style="--x:${dx}px;--y:${dy}px;--k:${k};animation-delay:${t}s"><path d="${COEUR}" transform="translate(4 -57) scale(.5)" fill="${k>2?'#e8283b':k>1.250?'#ff5f7a':'#ff8fa5'}"/></g>`).join('');
+function bisou(){const r=D[key(cur)];if(r&&!r.b&&plein(r)){r.b=1;save()}
+ $('bp').textContent=nb(`C'est bien, Julianne ! Tu as ${isT()?'fait ta mission de la journée':`rempli toute ta journée du ${cur.getDate()} ${MO[cur.getMonth()]}`}, tu as droit à un bisou.`);
+ $('bc').innerHTML=CLEM(false,true);envol();if(!$('bisou').open)$('bisou').showModal();$('bisou').scrollTop=0}
+$('bb').onclick=()=>envol();
+$('bok').onclick=()=>$('bisou').close();
+$('bisou').onclose=()=>{$('bh').innerHTML='';to(noted(cur)?'home':'hum')};
 // ---- La scène
 const Q=$('scene');
 Q.innerHTML=`<rect id="k0" class="t" width="900" height="300"/><path id="k1" class="t" d="M0 130Q200 90 450 130T900 120V300H0z"/><circle id="sun" class="t" cx="250" cy="96" r="44"/><g id="gs"></g><g id="cl"></g>
@@ -388,6 +431,8 @@ $('card').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{n,m,
  if(n=='mois'){view='mois';render();return scrollTo(0,0)}
  if(n=='bye'){bye=true;return render(1)}
  if(n=='clear'){edit(cur,r=>{delete r.x;delete r.x2});return render(1)}
+ if(n=='rien'){edit(cur,r=>{if(r.v.rien!=null)delete r.v.rien;else{r.v.rien=1;delete r.e}});return render()}
+ if(n=='bisou')return bisou();
  if(n=='hum'||n=='home')return to(n);
  if(n=='tour')return to(nextUndone());
  if(n=='back'){const i=S.findIndex(s=>s.id==step);return to(i>1?S[i-1].id:'home')}
@@ -398,7 +443,7 @@ $('card').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{n,m,
 // survol : le visage de Julianne et le mot suivent le doigt
 $('card').addEventListener('pointerover',e=>{const b=e.target.closest('[data-m=x]');if(step!='hum')return;const v=b?+b.dataset.l:rec(cur).x;if(prev===v)return;prev=v;$('face').innerHTML=bust(v??(health()<2));$('mot').textContent=v!=null?MOTS[v]:''});
 let ek='';
-$('card').addEventListener('input',e=>{if(e.target.id!='ev')return;const k=key(cur);if(ek!=k){snap();ek=k}const r=D[k]||(D[k]={v:{}});r.e=e.target.value.trimStart();if(!r.e)delete r.e;save();$('card').querySelector('[data-n=next]').textContent=r.e?'Terminer':'Passer';world()});
+$('card').addEventListener('input',e=>{if(e.target.id!='ev')return;const k=key(cur);if(ek!=k){snap();ek=k}const r=D[k]||(D[k]={v:{}});r.e=e.target.value.trimStart();if(!r.e)delete r.e;else if(r.v)delete r.v.rien;save();const ri=r.v?.rien!=null;$('rien').setAttribute('aria-pressed',ri);$('card').querySelector('[data-n=next]').textContent=r.e||ri?'Terminer':'Passer';world()});
 $('card').addEventListener('keydown',e=>{if(e.target.id=='ev'&&e.key=='Enter')to('home')});
 Q.onclick=e=>{const q=e.target.closest('[data-go]');if(!q)return;if(rec(cur).x==null){step='hum';return render(1)}to(q.dataset.go)};
 const mm=n=>{const d=new Date(cur.getFullYear(),cur.getMonth()+n,1),e=new Date(d.getFullYear(),d.getMonth()+1,0),t=day0();cur=e>t?t:e;render()};
@@ -409,11 +454,12 @@ $('doc').ontoggle=()=>{$('sc').scrollLeft=Math.max(0,cur.getDate()*36-$('sc').cl
 $('undo').onclick=()=>{if(hist.length){D=JSON.parse(hist.pop());sim=null;save();render()}};
 const reset=v=>{sim=null;seen=null;snap();D=v;save();open(day0());scrollTo(0,0)};
 $('demo').onclick=()=>reset(sample());
-$('sim').onclick=e=>{const b=e.target.closest('button');if(!b)return;const h=b.dataset.h;if(noted(day0())){snap();delete D[key(day0())];save()}open(day0());sim=h===''?null:+h;render(1);scrollTo({top:0,behavior:calm.matches?'auto':'smooth'})};
+$('sim').onclick=e=>{const b=e.target.closest('[data-h]');if(!b)return;const h=b.dataset.h;if(noted(day0())){snap();delete D[key(day0())];save()}open(day0());sim=h===''?null:+h;render(1);scrollTo({top:0,behavior:calm.matches?'auto':'smooth'})};
 let dj=+day0();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&+day0()!=dj){dj=+day0();open(day0())}});
 if(noted(cur))step='home';
 render();
 // ---- Application : installation, hors connexion, rappel, copie
+$('voir').onclick=()=>bisou();
 $('essai').hidden=!ESSAI;
 const seule=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),mob=ios||/Android/.test(navigator.userAgent);
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -433,8 +479,8 @@ $('ggl').onclick=()=>{const[a,b]=jour();const l=document.createElement('a');l.hr
 $('exp').onclick=async()=>{if(await donner(`ferme-${key(new Date())}.json`,'application/json',JSON.stringify({app:'ferme-julianne',v:1,jours:D})))$('info').textContent='Copie prête. Rangez-la dans un endroit sûr.'};
 $('impb').onclick=()=>$('imp').click();
 $('imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
- try{const j=JSON.parse(await f.text());if(j.app!='ferme-julianne'||!j.jours||typeof j.jours!='object')throw 0;const N={},num=(v,a,b)=>typeof v=='number'&&v>=a&&v<=b,ks=new Set(S.flatMap(s=>s.v).map(v=>v[0]));
-  for(const[k,q]of Object.entries(j.jours)){if(!/^\d{4}-\d\d-\d\d$/.test(k)||!q||typeof q!='object')continue;const o={v:{}};for(const c of['x','x2','o'])if(num(q[c],-4,4))o[c]=Math.round(q[c]);if(typeof q.e=='string')o.e=q.e.slice(0,80);for(const c in q.v||{})if(ks.has(c)&&num(q.v[c],0,999))o.v[c]=q.v[c];N[k]=o}
+ try{const j=JSON.parse(await f.text());if(j.app!='ferme-julianne'||!j.jours||typeof j.jours!='object')throw 0;const N={},num=(v,a,b)=>typeof v=='number'&&v>=a&&v<=b,ks=new Set(['rien',...S.flatMap(s=>s.v).map(v=>v[0])]);
+  for(const[k,q]of Object.entries(j.jours)){if(!/^\d{4}-\d\d-\d\d$/.test(k)||!q||typeof q!='object')continue;const o={v:{}};for(const c of['x','x2','o'])if(num(q[c],-4,4))o[c]=Math.round(q[c]);if(typeof q.e=='string')o.e=q.e.slice(0,80);if(q.b)o.b=1;for(const c in q.v||{})if(ks.has(c)&&num(q.v[c],0,999))o.v[c]=q.v[c];N[k]=o}
   snap();D={...D,...N};save();render();$('info').textContent=`Copie reprise : ${Object.keys(N).length} jours.`}
  catch{$('info').textContent="Ce fichier n'est pas une copie de la ferme."}};
 }
