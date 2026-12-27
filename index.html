@@ -175,6 +175,7 @@ header{padding-top:calc(10px + env(safe-area-inset-top))}
  <section><h2>Rappel du soir</h2><p>Votre calendrier vous prévient chaque jour, avec un titre discret : « Passer à la ferme ».</p><div class="r"><label for="heure">Heure</label><input type="time" id="heure" value="20:30"><button class="go" id="rap">Ajouter le rappel</button></div><p><button class="lk" id="ggl">Utiliser Google Agenda</button></p></section>
  <section><h2>Sauvegarde</h2><p>Les notes restent sur ce téléphone et ne partent nulle part. Gardez une copie de temps en temps, au cas où le téléphone serait perdu ou changé.</p><div class="r"><button class="go" id="exp">Enregistrer une copie</button><button id="impb">Reprendre une copie</button><input type="file" id="imp" accept=".json,.txt,application/json,text/plain" hidden></div><p id="info" role="status"></p></section>
  </div>
+ <p class="ctr" id="ver"></p>
 </div></section>
 </main>
 <dialog id="bisou" aria-labelledby="bt"><div class="bz">
@@ -459,6 +460,10 @@ let dj=+day0();document.addEventListener('visibilitychange',()=>{if(!document.hi
 if(noted(cur))step='home';
 render();
 // ---- Application : installation, hors connexion, rappel, copie
+// Mise à jour : si une version plus récente est en ligne, la page se recharge à l'ouverture ou au retour dans l'application
+const VER='202612271647';$('ver').textContent='Version du 27 décembre à 16 h 47';
+const maj=async()=>{if(document.hidden||$('bisou').open||document.activeElement?.id=='ev')return;try{const q=await fetch('version.txt?'+Date.now(),{cache:'no-store'}),v=q.ok?(await q.text()).trim():'';if(!/^[0-9]{12}$/.test(v)||v<=VER||sessionStorage.getItem('maj')==v)return;sessionStorage.setItem('maj',v);const s=await navigator.serviceWorker?.getRegistration();await s?.update().catch(()=>{});location.reload()}catch{}};
+document.addEventListener('visibilitychange',maj);maj();
 $('voir').onclick=()=>bisou();
 $('essai').hidden=!ESSAI;
 const seule=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),mob=ios||/Android/.test(navigator.userAgent);
